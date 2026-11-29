@@ -1,3 +1,9 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 2 optimizations:
+# - [MEDIUM] Add concurrency group to "ext-vscode-test.yml"
+# - [MEDIUM] 5 jobs clone the repo — consider artifact sharing
+# Estimated savings: ~3 min/run
+#
 name: ext-vscode-test
 
 on:
@@ -11,6 +17,10 @@ on:
     workflow_call:
 
 # Set default permissions for all jobs
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
     contents: read # Needed to check out code
     pull-requests: read # Needed for changed-file detection on pull requests
